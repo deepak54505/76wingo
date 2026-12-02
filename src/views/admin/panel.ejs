@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Account Maintenance - Control Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background: #090e1a; color: #f8fafc; min-height: 100vh; padding-bottom: 40px; }
+        .topbar {
+            background: #111827;
+            padding: 14px 18px;
+            border-bottom: 1px solid #1f2937;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            gap: 10px;
+        }
+        .topbar-title { font-size: 16px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+        .logout-btn {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 14px 16px 0;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .nav-tab {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #263449;
+            background: #111827;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .nav-tab.active {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+        .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .card h3 { font-size: 16px; color: #38bdf8; display: flex; align-items: center; gap: 8px; margin: 0; }
+        .game-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .game-pill { padding: 8px 14px; border-radius: 9px; border: 1px solid #334155; background: #0b1220; color: #cbd5e1; font-weight: 700; font-size: 13px; cursor: pointer; }
+        .game-pill.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .sub-card { background: #0b1220; border: 1px solid #263449; border-radius: 12px; padding: 16px; }
+        .sub-card h4 { font-size: 15px; color: #f8fafc; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .period-box {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12px;
+        }
+        .period-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .period-label { color: #94a3b8; font-weight: 600; }
+        .period-val { color: #93c5fd; font-family: monospace; font-weight: 700; font-size: 13px; }
+        .next-badge { padding: 3px 8px; border-radius: 6px; font-weight: 800; font-size: 12px; }
+        .next-auto { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+        .next-set { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+        .quick-nums { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .num-btn { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 7px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
+        .num-btn:hover { border-color: #38bdf8; background: #2563eb; }
+        .num-btn.reset { background: #334155; color: #cbd5e1; }
+        .form-control { width: 100%; padding: 10px 12px; background: #111827; border: 1px solid #334155; border-radius: 9px; color: #fff; font-size: 14px; outline: none; }
+        .form-control:focus { border-color: #38bdf8; }
+        .btn { padding: 9px 14px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-success { background: #16a34a; }
+        .btn-danger { background: #dc2626; }
+        .btn-secondary { background: #334155; }
+        .btn-sm { padding: 6px 10px; font-size: 12px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+        th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid #1f2937; white-space: nowrap; }
+        th { background: #0b1220; color: #38bdf8; font-weight: 600; }
+        .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; display: inline-block; }
+        .badge-success { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+        .badge-pending { background: rgba(234, 179, 8, 0.18); color: #facc15; }
+        .badge-rejected { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .alert-box { padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; display: none; font-size: 13px; font-weight: 600; }
+        .alert-success { background: rgba(34, 197, 94, 0.16); border: 1px solid #22c55e; color: #4ade80; }
+        .alert-error { background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #f87171; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-title"><i class="fa-solid fa-sliders"></i> System Maintenance</div>
+        <a href="/admin/logout?back=/mian" class="logout-btn"><i class="fa-solid fa-lock"></i> Lock &amp; Exit</a>
+    </header>
+
+    <div class="nav-tabs">
+        <button type="button" class="nav-tab active" onclick="switchTab('finance', this)">
+            <i class="fa-solid fa-money-bill-transfer"></i> UID Deposit / Withdraw
+        </button>
+        <button type="button" class="nav-tab" onclick="switchTab('games', this)">
+            <i class="fa-solid fa-gamepad"></i> Live Periods &amp; Results
+        </button>
+    </div>
+
+    <main class="container">
+        <div id="alertBox" class="alert-box"></div>
+
+        <!-- TAB 1: USER UID / NUMBER DEPOSIT & WITHDRAW APPROVE -->
+        <section id="tab-finance" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-magnifying-glass"></i> Search User by UID or Mobile Number</h3>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="loadPendingLists()">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input type="text" id="lookup_input" class="form-control" style="flex:1; min-width:200px;" placeholder="Enter User UID (e.g. 69947) or Mobile Number">
+                    <button type="button" class="btn" onclick="lookupUser()">Find User</button>
+                </div>
+
+                <div id="lookupResult" style="margin-top:16px;"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-clock"></i> Pending Deposit &amp; Withdraw Requests</h3>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>UID</th>
+                                <th>Mobile</th>
+                                <th>Amount</th>
+                                <th>Order / UTR</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingTableBody">
+                            <tr><td colspan="7" style="color:#94a3b8;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LIVE GAME PERIODS & NEXT RESULT EDITING -->
+        <section id="tab-games" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-dice"></i> Running Periods &amp; Next Result Control</h3>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="loadGameOverview()">
+                        <i class="fa-solid fa-rotate"></i> Refresh Live
+                    </button>
+                </div>
+
+                <div class="game-tabs">
+                    <button type="button" class="game-pill active" onclick="switchGameSection('wingo', this)">Win Go (0-9)</button>
+                    <button type="button" class="game-pill" onclick="switchGameSection('k3', this)">K3 (3 Dice: 1-6)</button>
+                    <button type="button" class="game-pill" onclick="switchGameSection('d5', this)">5D (5 Digits: 0-9)</button>
+                </div>
+
+                <!-- WIN GO -->
+                <div id="game-sec-wingo" class="grid-2">
+                    <% [['1', 'Win Go 1 Min'], ['2', 'Win Go 3 Min'], ['3', 'Win Go 5 Min'], ['4', 'Win Go 10 Min']].forEach(function(item) { var k = item[0], title = item[1]; %>
+                    <div class="sub-card">
+                        <h4><%= title %></h4>
+                        <div class="period-box">
+                            <div class="period-row">
+                                <span class="period-label">Running Period:</span>
+                                <span class="period-val" id="wingo-period-<%= k %>">Loading...</span>
+                            </div>
+                            <div class="period-row">
+                                <span class="period-label">Last Result:</span>
+                                <span class="period-val" id="wingo-last-<%= k %>">-</span>
+                            </div>
+                            <div class="period-row">
+                                <span class="period-label">Next Coming Result:</span>
+                                <span class="next-badge next-auto" id="wingo-preset-<%= k %>">Auto (Random)</span>
+                            </div>
+                        </div>
+                        <div class="quick-nums">
+                            <% for (var n = 0; n <= 9; n++) { %>
+                            <button type="button" class="num-btn" onclick="setQuickWingo('<%= k %>', '<%= n %>')"><%= n %></button>
+                            <% } %>
+                            <button type="button" class="num-btn reset" onclick="setQuickWingo('<%= k %>', '-1')">Auto (-1)</button>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="wingo<%= k %>_val" class="form-control" placeholder="0-9 or -1" value="-1">
+                            <button type="button" class="btn" onclick="saveWingoResult('<%= k %>', $('#wingo<%= k %>_val').val())">Save</button>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+
+                <!-- K3 -->
+                <div id="game-sec-k3" class="grid-2" style="display:none;">
+                    <% [['1', 'K3 1 Min'], ['3', 'K3 3 Min'], ['5', 'K3 5 Min'], ['10', 'K3 10 Min']].forEach(function(item) { var g = item[0], title = item[1]; %>
+                    <div class="sub-card">
+                        <h4><%= title %></h4>
+                        <div class="period-box">
+                            <div class="period-row">
+                                <span class="period-label">Running Period:</span>
+                                <span class="period-val" id="k3-period-<%= g %>">Loading...</span>
+                            </div>
+                            <div class="period-row">
+                                <span class="period-label">Last Result:</span>
+                                <span class="period-val" id="k3-last-<%= g %>">-</span>
+                            </div>
+                            <div class="period-row">
+                                <span class="period-label">Next Coming Result:</span>
+                                <span class="next-badge next-auto" id="k3-preset-<%= g %>">Auto (Random)</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-bottom:8px;">
+                            <input type="text" id="k3_<%= g %>_val" class="form-control" placeholder="3 dice (1-6 e.g. 235) or -1" value="-1">
+                            <button type="button" class="btn btn-success" onclick="saveK3Result('<%= g %>', $('#k3_<%= g %>_val').val())">Save</button>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="saveK3Result('<%= g %>', '-1')">Reset Auto (-1)</button>
+                    </div>
+                    <% }); %>
+                </div>
+
+                <!-- 5D -->
+                <div id="game-sec-d5" class="grid-2" style="display:none;">
+                    <% [['1', '5D 1 Min'], ['3', '5D 3 Min'], ['5', '5D 5 Min'], ['10', '5D 10 Min']].forEach(function(item) { var g = item[0], title = item[1]; %>
+                    <div class="sub-card">
+                        <h4><%= title %></h4>
+                        <div class="period-box">
+                            <div class="period-row">
+                                <span class="period-label">Running Period:</span>
+                                <span class="period-val" id="d5-period-<%= g %>">Loading...</span>
+                            </div>
+                            <div class="period-row">
+                                <span class="period-label">Last Result:</span>
+                                <span class="period-val" id="d5-last-<%= g %>">-</span>
+                            </div>
+                            <div class="period-row">
+                                <span class="period-label">Next Coming Result:</span>
+                                <span class="next-badge next-auto" id="d5-preset-<%= g %>">Auto (Random)</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-bottom:8px;">
+                            <input type="text" id="d5_<%= g %>_val" class="form-control" placeholder="5 digits (0-9 e.g. 23521) or -1" value="-1">
+                            <button type="button" class="btn btn-success" onclick="save5DResult('<%= g %>', $('#d5_<%= g %>_val').val())">Save</button>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="save5DResult('<%= g %>', '-1')">Reset Auto (-1)</button>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        function esc(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showAlert(msg, success = true) {
+            const box = $('#alertBox');
+            box.text(msg)
+                .removeClass('alert-success alert-error')
+                .addClass(success ? 'alert-success' : 'alert-error')
+                .stop(true, true)
+                .fadeIn(150);
+            clearTimeout(window.__alertTimer);
+            window.__alertTimer = setTimeout(() => box.fadeOut(300), 4000);
+        }
+
+        function switchTab(tabName, btnEl) {
+            $('.nav-tab').removeClass('active');
+            if (btnEl) $(btnEl).addClass('active');
+            $('.tab-content').removeClass('active');
+            $('#tab-' + tabName).addClass('active');
+            if (tabName === 'games') loadGameOverview();
+            if (tabName === 'finance') loadPendingLists();
+        }
+
+        function switchGameSection(sec, btnEl) {
+            $('.game-pill').removeClass('active');
+            if (btnEl) $(btnEl).addClass('active');
+            $('#game-sec-wingo, #game-sec-k3, #game-sec-d5').hide();
+            $('#game-sec-' + sec).show();
+        }
+
+        function statusBadge(status) {
+            if (Number(status) === 1) return '<span class="badge badge-success">Success</span>';
+            if (Number(status) === 2) return '<span class="badge badge-rejected">Rejected</span>';
+            return '<span class="badge badge-pending">Pending</span>';
+        }
+
+        function updatePresetBadge(selector, val) {
+            const el = $(selector);
+            const str = String(val == null ? '-1' : val).trim();
+            if (str === '-1' || str === '') {
+                el.text('Auto (Random)').removeClass('next-set').addClass('next-auto');
+            } else {
+                el.text('Next: ' + str).removeClass('next-auto').addClass('next-set');
+            }
+        }
+
+        function loadGameOverview() {
+            $.ajax({
+                type: 'GET',
+                url: '/api/webapi/admin/gameOverview',
+                dataType: 'json',
+                success: function(res) {
+                    if (!res || !res.status) return;
+                    const s = res.settings || {};
+                    const open = res.openPeriods || {};
+                    const last = res.lastResults || {};
+
+                    const wingoCols = { '1': 'wingo1', '2': 'wingo3', '3': 'wingo5', '4': 'wingo10' };
+                    const wingoNames = { 'wingo': '1', 'wingo3': '2', 'wingo5': '3', 'wingo10': '4' };
+                    Object.keys(wingoCols).forEach((k) => {
+                        const v = s[wingoCols[k]] ?? '-1';
+                        updatePresetBadge('#wingo-preset-' + k, v);
+                        if (!$('#wingo' + k + '_val').is(':focus')) $('#wingo' + k + '_val').val(v);
+                    });
+                    (open.wingo || []).forEach((row) => {
+                        const k = wingoNames[row.game];
+                        if (k) $('#wingo-period-' + k).text(row.period);
+                    });
+                    const seenWingoLast = {};
+                    (last.wingo || []).forEach((row) => {
+                        const k = wingoNames[row.game];
+                        if (k && !seenWingoLast[k]) {
+                            seenWingoLast[k] = true;
+                            $('#wingo-last-' + k).text(row.period + ' → ' + row.amount);
+                        }
+                    });
+
+                    ['1', '3', '5', '10'].forEach((g) => {
+                        const k3v = s[g === '1' ? 'k3d' : 'k3d' + g] ?? '-1';
+                        const d5v = s[g === '1' ? 'k5d' : 'k5d' + g] ?? '-1';
+                        updatePresetBadge('#k3-preset-' + g, k3v);
+                        updatePresetBadge('#d5-preset-' + g, d5v);
+                        if (!$('#k3_' + g + '_val').is(':focus')) $('#k3_' + g + '_val').val(k3v);
+                        if (!$('#d5_' + g + '_val').is(':focus')) $('#d5_' + g + '_val').val(d5v);
+                    });
+                    (open.k3 || []).forEach((row) => $('#k3-period-' + String(row.game)).text(row.period));
+                    (open.d5 || []).forEach((row) => $('#d5-period-' + String(row.game)).text(row.period));
+
+                    const seenK3Last = {};
+                    (last.k3 || []).forEach((row) => {
+                        const g = String(row.game);
+                        if (!seenK3Last[g]) {
+                            seenK3Last[g] = true;
+                            $('#k3-last-' + g).text(row.period + ' → ' + row.result);
+                        }
+                    });
+                    const seenD5Last = {};
+                    (last.d5 || []).forEach((row) => {
+                        const g = String(row.game);
+                        if (!seenD5Last[g]) {
+                            seenD5Last[g] = true;
+                            $('#d5-last-' + g).text(row.period + ' → ' + row.result);
+                        }
+                    });
+                }
+            });
+        }
+
+        function setQuickWingo(typeid, val) {
+            $('#wingo' + typeid + '_val').val(String(val));
+            saveWingoResult(typeid, String(val));
+        }
+
+        function saveWingoResult(typeid, rawVal) {
+            const value = String(rawVal).trim();
+            if (value !== '-1' && !/^[0-9]$/.test(value)) {
+                return showAlert('Win Go result must be 0-9 or -1 for Auto.', false);
+            }
+            $.ajax({
+                type: 'POST',
+                url: '/api/webapi/admin/change',
+                data: { typeid: typeid, type: 'change-wingo1', value: value },
+                dataType: 'json',
+                success: function(res) {
+                    if (res && res.status) {
+                        showAlert('Win Go next result updated to: ' + (value === '-1' ? 'Auto' : value));
+                        loadGameOverview();
+                    } else {
+                        showAlert((res && res.message) || 'Failed', false);
+                    }
+                }
+            });
+        }
+
+        function saveK3Result(game, rawList) {
+            const list = String(rawList).replace(/,/g, '').trim();
+            if (list !== '-1' && !/^[1-6]{3}$/.test(list)) {
+                return showAlert('K3 result must be 3 dice digits from 1-6 (e.g. 235) or -1.', false);
+            }
+            $.ajax({
+                type: 'POST',
+                url: '/api/webapi/admin/k3/editResult',
+                data: { game: game, list: list },
+                dataType: 'json',
+                success: function(res) {
+                    if (res && res.status) {
+                        showAlert('K3 (' + game + 'm) next result updated to: ' + (list === '-1' ? 'Auto' : list));
+                        loadGameOverview();
+                    } else {
+                        showAlert((res && res.message) || 'Failed', false);
+                    }
+                }
+            });
+        }
+
+        function save5DResult(game, rawList) {
+            const list = String(rawList).replace(/,/g, '').trim();
+            if (list !== '-1' && !/^[0-9]{5}$/.test(list)) {
+                return showAlert('5D result must be 5 digits from 0-9 (e.g. 23521) or -1.', false);
+            }
+            $.ajax({
+                type: 'POST',
+                url: '/api/webapi/admin/5d/editResult',
+                data: { game: game, list: list },
+                dataType: 'json',
+                success: function(res) {
+                    if (res && res.status) {
+                        showAlert('5D (' + game + 'm) next result updated to: ' + (list === '-1' ? 'Auto' : list));
+                        loadGameOverview();
+                    } else {
+                        showAlert((res && res.message) || 'Failed', false);
+                    }
+                }
+            });
+        }
+
+        $('#lookup_input').on('keypress', function(e) {
+            if (e.which === 13) lookupUser();
+        });
+
+        function lookupUser() {
+            const key = $('#lookup_input').val().trim();
+            if (!key) return showAlert('Please enter User UID or Mobile Number', false);
+            $.ajax({
+                type: 'POST',
+                url: '/api/webapi/admin/member/info',
+                data: { phone: key },
+                dataType: 'json',
+                success: function(res) {
+                    if (!res || !res.status || !res.user) {
+                        $('#lookupResult').html('<div class="sub-card" style="color:#f87171;">No user found for UID / Mobile: ' + esc(key) + '</div>');
+                        return;
+                    }
+                    const u = res.user;
+                    const recharges = res.recharges || [];
+                    const withdraws = res.withdraws || [];
+
+                    const depHtml = recharges.length === 0
+                        ? '<div style="color:#94a3b8;font-size:12px;">No deposit requests found.</div>'
+                        : recharges.slice(0, 6).map((r) => `
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1f2937;gap:8px;">
+                                <div style="font-size:12px;">
+                                    <b>₹${esc(r.money)}</b> · ${esc(r.id_order)}
+                                    <div style="color:#94a3b8;font-size:11px;">UTR: ${esc(r.utr || r.transaction_id || '-')}</div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:6px;">
+                                    ${statusBadge(r.status)}
+                                    ${Number(r.status) === 0 ? `
+                                        <button type="button" class="btn btn-success btn-sm" onclick="handleDepositOrder('${esc(r.id)}', 'confirm')">Approve</button>
+                                        <button type="button" class="btn btn-danger btn-sm" onclick="handleDepositOrder('${esc(r.id)}', 'delete')">Reject</button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `).join('');
+
+                    const wdHtml = withdraws.length === 0
+                        ? '<div style="color:#94a3b8;font-size:12px;">No withdrawal requests found.</div>'
+                        : withdraws.slice(0, 6).map((w) => `
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1f2937;gap:8px;">
+                                <div style="font-size:12px;">
+                                    <b>₹${esc(w.money)}</b> · ${esc(w.id_order)}
+                                    <div style="color:#94a3b8;font-size:11px;">${esc(w.name_bank || '')} ${esc(w.stk || '')}</div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:6px;">
+                                    ${statusBadge(w.status)}
+                                    ${Number(w.status) === 0 ? `
+                                        <button type="button" class="btn btn-success btn-sm" onclick="handleWithdrawOrder('${esc(w.id)}', 'confirm')">Approve</button>
+                                        <button type="button" class="btn btn-danger btn-sm" onclick="handleWithdrawOrder('${esc(w.id)}', 'delete')">Reject</button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `).join('');
+
+                    $('#lookupResult').html(`
+                        <div class="sub-card">
+                            <h4>
+                                <span>${esc(u.name_user)} (UID: ${esc(u.id_user)})</span>
+                                <span class="next-badge next-set">Balance: ₹${esc(u.money)}</span>
+                            </h4>
+                            <div style="font-size:13px;color:#94a3b8;margin-bottom:14px;">Mobile: <b style="color:#fff;">${esc(u.phone)}</b></div>
+
+                            <div class="grid-2" style="margin-bottom:14px;">
+                                <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px;">
+                                    <div style="font-size:13px;font-weight:700;color:#60a5fa;margin-bottom:8px;">User Deposits</div>
+                                    ${depHtml}
+                                    <div style="display:flex;gap:8px;margin-top:10px;">
+                                        <input type="number" id="direct_dep_amt" class="form-control" placeholder="Amount ₹ (optional)">
+                                        <button type="button" class="btn btn-success btn-sm" onclick="approveDirect('${esc(u.id_user)}', 'deposit')">Approve Deposit</button>
+                                    </div>
+                                </div>
+                                <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px;">
+                                    <div style="font-size:13px;font-weight:700;color:#60a5fa;margin-bottom:8px;">User Withdrawals</div>
+                                    ${wdHtml}
+                                    <div style="display:flex;gap:8px;margin-top:10px;">
+                                        <input type="number" id="direct_wd_amt" class="form-control" placeholder="Amount ₹ (optional)">
+                                        <button type="button" class="btn btn-success btn-sm" onclick="approveDirect('${esc(u.id_user)}', 'withdraw')">Approve Withdraw</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                }
+            });
+        }
+
+        function approveDirect(uid, action) {
+            const amt = action === 'deposit' ? $('#direct_dep_amt').val().trim() : $('#direct_wd_amt').val().trim();
+            $.ajax({
+                type: 'POST',
+                url: '/api/webapi/admin/approveByUid',
+                data: { uid: uid, action: action, amount: amt },
+                dataType: 'json',
+                success: function(res) {
+                    if (res && res.status) {
+                        showAlert(res.message);
+                        lookupUser();
+                        loadPendingLists();
+                    } else {
+                        showAlert((res && res.message) || 'Action failed', false);
+                    }
+                }
+            });
+        }
+
+        function loadPendingLists() {
+            $.ajax({
+                type: 'GET',
+                url: '/api/webapi/admin/transactions',
+                dataType: 'json',
+                success: function(res) {
+                    if (!res || !res.status) return;
+                    const rows = [];
+                    (res.recharges || []).forEach((r) => {
+                        rows.push({ kind: 'deposit', time: Number(r.time || 0), item: r });
+                    });
+                    (res.withdraws || []).forEach((w) => {
+                        rows.push({ kind: 'withdraw', time: Number(w.time || 0), item: w });
+                    });
+                    rows.sort((a, b) => {
+                        const aPend = Number(a.item.status) === 0 ? 0 : 1;
+                        const bPend = Number(b.item.status) === 0 ? 0 : 1;
+                        if (aPend !== bPend) return aPend - bPend;
+                        return b.time - a.time;
+                    });
+
+                    if (rows.length === 0) {
+                        $('#pendingTableBody').html('<tr><td colspan="7" style="color:#94a3b8;">No deposit or withdrawal requests yet.</td></tr>');
+                        return;
+                    }
+
+                    $('#pendingTableBody').html(rows.slice(0, 40).map((row) => {
+                        const x = row.item;
+                        const isDep = row.kind === 'deposit';
+                        const typeLabel = isDep
+                            ? '<span style="color:#4ade80;font-weight:700;">DEPOSIT</span>'
+                            : '<span style="color:#60a5fa;font-weight:700;">WITHDRAW</span>';
+                        const ref = isDep ? (x.utr || x.transaction_id || x.id_order) : ((x.name_bank || '') + ' ' + (x.stk || x.id_order));
+                        const actionBtns = Number(x.status) === 0
+                            ? (isDep
+                                ? `<button type="button" class="btn btn-success btn-sm" onclick="handleDepositOrder('${esc(x.id)}', 'confirm')">Approve</button>
+                                   <button type="button" class="btn btn-danger btn-sm" onclick="handleDepositOrder('${esc(x.id)}', 'delete')">Reject</button>`
+                                : `<button type="button" class="btn btn-success btn-sm" onclick="handleWithdrawOrder('${esc(x.id)}', 'confirm')">Approve</button>
+                                   <button type="button" class="btn btn-danger btn-sm" onclick="handleWithdrawOrder('${esc(x.id)}', 'delete')">Reject</button>`)
+                            : '-';
+                        return `
+                            <tr>
+                                <td>${typeLabel}</td>
+                                <td><b>${esc(x.uid || '-')}</b></td>
+                                <td>${esc(x.phone)}</td>
+                                <td><b>₹${esc(x.money)}</b></td>
+                                <td>${esc(ref)}</td>
+                                <td>${statusBadge(x.status)}</td>
+                                <td>${actionBtns}</td>
+                            </tr>
+                        `;
+                    }).join(''));
+                }
+            });
+        }
+
+        function handleDepositOrder(id, type) {
+            $.ajax({
+                type: 'POST',
+                url: '/api/webapi/admin/rechargeDuyet',
+                data: { id: id, type: type },
+                dataType: 'json',
+                success: function(res) {
+                    if (res && res.status) {
+                        showAlert(res.message || 'Deposit updated');
+                        loadPendingLists();
+                        if ($('#lookup_input').val().trim()) lookupUser();
+                    } else {
+                        showAlert((res && res.message) || 'Failed', false);
+                    }
+                }
+            });
+        }
+
+        function handleWithdrawOrder(id, type) {
+            $.ajax({
+                type: 'POST',
+                url: '/api/webapi/admin/withdraw',
+                data: { id: id, type: type },
+                dataType: 'json',
+                success: function(res) {
+                    if (res && res.status) {
+                        showAlert(res.message || 'Withdrawal updated');
+                        loadPendingLists();
+                        if ($('#lookup_input').val().trim()) lookupUser();
+                    } else {
+                        showAlert((res && res.message) || 'Failed', false);
+                    }
+                }
+            });
+        }
+
+        $(document).ready(function() {
+            loadPendingLists();
+            loadGameOverview();
+            setInterval(() => {
+                if ($('#tab-games').hasClass('active')) {
+                    loadGameOverview();
+                }
+            }, 4000);
+        });
+    </script>
+</body>
+</html>

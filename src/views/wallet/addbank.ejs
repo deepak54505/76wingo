@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html translate="no" data-dpr="1" style="font-size: 48.16px">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" name="viewport" />
+    <title>79lottery</title>
+    <link href="/css/wallet/main.css" rel="stylesheet" />
+    <link href="/css/wallet/chunk_2-1.css" rel="stylesheet" />
+    <link href="/css/wallet/chunk_2-2.css" rel="stylesheet" />
+    <link href="/css/wallet/chunk_2-3.css" rel="stylesheet" />
+    <link rel="shortcut icon" href="/images/bitbug_favicon.ico" type="image/x-icon" />
+    <style>
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            background-color: #0b1536;
+            padding: 0;
+            margin: 0;
+        }
+        .mian[data-v-7aa0f84a]{background-color:#c8d6f6}.mian .bank[data-v-7aa0f84a]{padding:.4rem}.mian .bank .box[data-v-7aa0f84a]{background:#edf2ff;box-shadow:0 .08rem .69333rem .10667rem rgba(30,58,138,.12);border:1px solid #b6c8f5;border-radius:.26667rem;padding:.4rem}.mian .bank .box .item[data-v-7aa0f84a]{margin-bottom:.26667rem}.mian .bank .box .item .lab[data-v-7aa0f84a]{font-size:.37333rem;font-weight:700;color:#1e3a8a;margin-bottom:.18rem}.mian .bank .box .item .input .ipt[data-v-7aa0f84a]{width:100%;padding:0 .35rem;height:.98rem;line-height:.98rem;border-radius:.2rem;border:1.5px solid #93c5fd;background:#f8faff;font-size:.37333rem;color:#111827}.mian .bank .bank-btn .btn[data-v-7aa0f84a]{height:1.06667rem;width:75%;box-shadow:0 6px 18px rgba(29,78,216,.3)}
+        .payout-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .payout-tab {
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+            border: 2px solid transparent;
+            transition: all 0.16s ease;
+        }
+        .payout-tab[data-tab="bank"] {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            border-color: #93c5fd;
+        }
+        .payout-tab[data-tab="upi"] {
+            background: linear-gradient(135deg, #b91c1c, #ef4444);
+            border-color: #fca5a5;
+        }
+        .payout-tab.active {
+            background: linear-gradient(135deg, #dc2626, #1d4ed8) !important;
+            border: 2.5px solid #fde047 !important;
+            box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+            transform: translateY(-1px);
+        }
+        .payout-tab-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.95);
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .payout-tab-icon img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+    </style>
+    <link href="/css/theme-red-blue.css" rel="stylesheet" />
+</head>
+
+<body style="font-size: 12px">
+    <div id="app">
+        <div data-v-7aa0f84a="" class="mian">
+            <div data-v-106b99c8="" data-v-7aa0f84a="" class="navbar">
+                <div data-v-106b99c8="" class="navbar-left" onclick="location.href='/wallet/withdrawal'">
+                    <div data-v-106b99c8="" class="bank c-row c-row-middle-center">
+                        <img data-v-106b99c8="" src="/images/back.c3244ab0.png" class="navbar-back" />
+                    </div>
+                </div>
+                <div data-v-106b99c8="" class="navbar-title">Add Withdrawal Method</div>
+                <div data-v-106b99c8="" class="navbar-right"></div>
+            </div>
+            <div data-v-7aa0f84a="" class="bank">
+                <div class="payout-tabs">
+                    <div class="payout-tab active" data-tab="bank">
+                        <div class="payout-tab-icon"><img src="/images/pay_icon_debitcard_red.webp" alt="Bank"></div>
+                        <div>Bank Account</div>
+                    </div>
+                    <div class="payout-tab" data-tab="upi">
+                        <div class="payout-tab-icon"><img src="/images/pay_icon_mobile_red.webp" alt="UPI"></div>
+                        <div>UPI ID</div>
+                    </div>
+                </div>
+
+                <div data-v-7aa0f84a="" class="box" id="bank-form-box">
+                    <div data-v-7aa0f84a="" class="c-row m-b-10 c-row-middle">
+                        <div data-v-7aa0f84a="" class="van-image" style="width: 36px; height: 36px">
+                            <img src="/images/pay_icon_debitcard_red.webp" class="van-image__img" />
+                        </div>
+                        <div data-v-7aa0f84a="" class="p-l-15" style="font-weight:800;font-size:15px;color:#1e3a8a;">Bank Account Details</div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">Bank Name</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="bank-name" type="text" placeholder="e.g. State Bank of India / Airtel Bank" class="ipt" />
+                        </div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">Account Holder Name</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="bank-holder" type="text" placeholder="Enter Full Name" class="ipt" />
+                        </div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">Account Number</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="bank-acc" type="text" placeholder="Enter Bank Account Number" class="ipt" />
+                        </div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">IFSC Code</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="bank-ifsc" type="text" placeholder="e.g. SBIN0031425" class="ipt" />
+                        </div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">Mobile Number</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="bank-phone" type="tel" maxlength="12" placeholder="Enter Mobile Number" class="ipt" />
+                        </div>
+                    </div>
+                </div>
+
+                <div data-v-7aa0f84a="" class="box" id="upi-form-box" style="display:none;">
+                    <div data-v-7aa0f84a="" class="c-row m-b-10 c-row-middle">
+                        <div data-v-7aa0f84a="" class="van-image" style="width: 36px; height: 36px">
+                            <img src="/images/pay_icon_mobile_red.webp" class="van-image__img" />
+                        </div>
+                        <div data-v-7aa0f84a="" class="p-l-15" style="font-weight:800;font-size:15px;color:#dc2626;">UPI Withdrawal Details</div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">Full Name</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="upi-holder" type="text" placeholder="Enter Your Full Name" class="ipt" />
+                        </div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">Mobile Number</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="upi-phone" type="tel" maxlength="12" placeholder="Enter Mobile Number" class="ipt" />
+                        </div>
+                    </div>
+                    <div data-v-7aa0f84a="" class="item">
+                        <div data-v-7aa0f84a="" class="lab">UPI ID</div>
+                        <div data-v-7aa0f84a="" class="input">
+                            <input data-v-7aa0f84a="" id="upi-id" type="text" placeholder="e.g. 9876543210@ybl or name@okicici" class="ipt" />
+                        </div>
+                    </div>
+                </div>
+
+                <div data-v-7aa0f84a="" class="c-row c-row-center m-t-20 bank-btn">
+                    <button data-v-7aa0f84a="" id="save-method-btn"
+                        class="btn van-button van-button--default van-button--normal van-button--block van-button--round"
+                        style="color: rgb(255, 255, 255); background: linear-gradient(90deg, #dc2626, #1d4ed8); border-color: transparent;">
+                        <div data-v-7aa0f84a="" class="van-button__content">
+                            <span data-v-7aa0f84a="" class="van-button__text" id="save-btn-text">
+                                Save Bank Account
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div data-v-7692a079="" data-v-7aa0f84a="" class="Loading c-row c-row-middle-center" style="display: none">
+                <div data-v-7692a079="" class="van-loading van-loading--circular">
+                    <span data-v-7692a079="" class="van-loading__spinner van-loading__spinner--circular"
+                        style="color: rgb(242, 65, 59)"><svg data-v-7692a079="" viewBox="25 25 50 50"
+                            class="van-loading__circular">
+                            <circle data-v-7692a079="" cx="50" cy="50" r="20" fill="none"></circle>
+                        </svg></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="/js/client.js"></script>
+    <script>
+        function alertMess(text, sic) {
+            $('body').append(
+                `<div data-v-1dcba851="" class="msg"><div data-v-1dcba851="" class="msg-content v-enter-active v-enter-to">${text}</div></div>`
+            );
+            setTimeout(() => {
+                $('.msg .msg-content').removeClass('v-enter-active v-enter-to');
+                $('.msg .msg-content').addClass('v-leave-active v-leave-to');
+                setTimeout(() => { $('.msg').remove(); }, 100);
+                if (sic) sic.removeClass('block-click');
+            }, 1200);
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        let activeTab = (params.get('type') || 'bank').toLowerCase() === 'upi' ? 'upi' : 'bank';
+
+        function switchTab(tab) {
+            activeTab = tab;
+            $('.payout-tab').removeClass('active');
+            $('.payout-tab[data-tab="' + tab + '"]').addClass('active');
+            if (tab === 'upi') {
+                $('#bank-form-box').hide();
+                $('#upi-form-box').show();
+                $('#save-btn-text').text('Save UPI ID');
+            } else {
+                $('#upi-form-box').hide();
+                $('#bank-form-box').show();
+                $('#save-btn-text').text('Save Bank Account');
+            }
+        }
+
+        switchTab(activeTab);
+
+        $('.payout-tab').click(function () {
+            switchTab($(this).attr('data-tab'));
+        });
+
+        // Pre-fill existing Bank / UPI details if saved
+        $.ajax({
+            type: "POST",
+            url: "/api/webapi/check/Info",
+            dataType: "json",
+            success: function (response) {
+                if (response && Array.isArray(response.datas)) {
+                    response.datas.forEach(function (item) {
+                        const isUpi = (item.chi_nhanh === 'upi' || item.name_bank === 'UPI');
+                        if (isUpi) {
+                            $('#upi-holder').val(item.name_user || '');
+                            $('#upi-phone').val(item.sdt || '');
+                            $('#upi-id').val(item.stk || '');
+                        } else {
+                            $('#bank-name').val(item.name_bank || '');
+                            $('#bank-holder').val(item.name_user || '');
+                            $('#bank-acc').val(item.stk || '');
+                            $('#bank-ifsc').val(item.tp || '');
+                            $('#bank-phone').val(item.sdt || '');
+                        }
+                    });
+                }
+            }
+        });
+
+        $('#save-method-btn').click(function (e) {
+            e.preventDefault();
+            let btn = $(this);
+            let payload = { method_type: activeTab };
+
+            if (activeTab === 'upi') {
+                payload.name_user = $('#upi-holder').val().trim();
+                payload.sdt = $('#upi-phone').val().trim();
+                payload.stk = $('#upi-id').val().trim();
+                if (!payload.name_user || !payload.sdt || !payload.stk) {
+                    alertMess('Please enter Full Name, Mobile Number, and UPI ID', btn);
+                    return;
+                }
+            } else {
+                payload.name_bank = $('#bank-name').val().trim();
+                payload.name_user = $('#bank-holder').val().trim();
+                payload.stk = $('#bank-acc').val().trim();
+                payload.tp = $('#bank-ifsc').val().trim();
+                payload.sdt = $('#bank-phone').val().trim();
+                if (!payload.name_bank || !payload.name_user || !payload.stk || !payload.tp || !payload.sdt) {
+                    alertMess('Please fill Bank Name, Holder Name, Account No, IFSC, and Mobile Number', btn);
+                    return;
+                }
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "/api/webapi/addBank",
+                data: payload,
+                dataType: "json",
+                success: function (response) {
+                    alertMess(response.message, btn);
+                    if (response.status) {
+                        setTimeout(() => { location.href = '/wallet/withdrawal'; }, 1000);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

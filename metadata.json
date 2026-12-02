@@ -1,0 +1,6 @@
+{
+  "name": "Wingo Club",
+  "description": "Wingo, K3 & 5D gaming platform with Bank Account, UPI QR, and UTR deposit verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

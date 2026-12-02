@@ -1,0 +1,394 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdminEmail() {
+      return isVerified() && (
+        request.auth.token.email == 'deepak2006ghunawat@gmail.com' ||
+        request.auth.token.email == 'deepak26ghunawat@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isAdminEmail() || (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'numericUid', 'email', 'nameUser', 'balance', 'totalRecharged', 'checkInStreak', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'numericUid', 'email', 'phone', 'nameUser', 'balance', 'totalRecharged', 'inviteCode', 'invitedBy', 'checkInStreak', 'lastCheckInDate', 'status', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_-]+$')
+        && data.numericUid is string && data.numericUid.size() >= 5 && data.numericUid.size() <= 12 && data.numericUid.matches('^[0-9]{5,12}$')
+        && data.email is string && data.email.size() <= 200
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 15 && data.phone.matches('^[0-9]{9,12}$')))
+        && data.nameUser is string && data.nameUser.size() >= 1 && data.nameUser.size() <= 64
+        && (data.balance is int || data.balance is float) && data.balance >= 0 && data.balance <= 100000000
+        && (data.totalRecharged is int || data.totalRecharged is float) && data.totalRecharged >= 0 && data.totalRecharged <= 100000000
+        && (!('inviteCode' in data) || (data.inviteCode is string && data.inviteCode.size() <= 32))
+        && (!('invitedBy' in data) || (data.invitedBy is string && data.invitedBy.size() <= 32))
+        && data.checkInStreak is int && data.checkInStreak >= 0 && data.checkInStreak <= 7
+        && (!('lastCheckInDate' in data) || (data.lastCheckInDate is string && data.lastCheckInDate.size() <= 20))
+        && data.status is string && data.status.size() <= 16 && data.status in ['active', 'banned']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRechargeOrder(data) {
+      return data.keys().hasAll(['orderId', 'userId', 'amount', 'method', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderId', 'userId', 'numericUid', 'phone', 'amount', 'method', 'channelLabel', 'utr', 'bankName', 'accountNumber', 'status', 'createdAt', 'updatedAt'])
+        && data.orderId is string && data.orderId.size() > 0 && data.orderId.size() <= 64 && data.orderId.matches('^[a-zA-Z0-9_-]+$')
+        && data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_-]+$')
+        && (!('numericUid' in data) || (data.numericUid is string && data.numericUid.size() >= 5 && data.numericUid.size() <= 12))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 15))
+        && (data.amount is int || data.amount is float) && data.amount >= 20 && data.amount <= 1000000
+        && data.method is string && data.method.size() <= 16 && data.method in ['bank', 'upi']
+        && (!('channelLabel' in data) || (data.channelLabel is string && data.channelLabel.size() <= 48))
+        && (!('utr' in data) || (data.utr is string && data.utr.size() <= 64))
+        && (!('bankName' in data) || (data.bankName is string && data.bankName.size() <= 100))
+        && (!('accountNumber' in data) || (data.accountNumber is string && data.accountNumber.size() <= 64))
+        && data.status is string && data.status.size() <= 20 && data.status in ['pending', 'approved', 'rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWithdrawalRequest(data) {
+      return data.keys().hasAll(['withdrawId', 'userId', 'amount', 'method', 'bankName', 'accountHolder', 'accountNumber', 'ifsc', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['withdrawId', 'userId', 'numericUid', 'phone', 'amount', 'method', 'bankName', 'accountHolder', 'accountNumber', 'ifsc', 'status', 'createdAt', 'updatedAt'])
+        && data.withdrawId is string && data.withdrawId.size() > 0 && data.withdrawId.size() <= 64 && data.withdrawId.matches('^[a-zA-Z0-9_-]+$')
+        && data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_-]+$')
+        && (!('numericUid' in data) || (data.numericUid is string && data.numericUid.size() >= 5 && data.numericUid.size() <= 12))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 15))
+        && (data.amount is int || data.amount is float) && data.amount >= 100 && data.amount <= 1000000
+        && data.method is string && data.method.size() <= 16 && data.method in ['bank', 'upi']
+        && data.bankName is string && data.bankName.size() > 0 && data.bankName.size() <= 100
+        && data.accountHolder is string && data.accountHolder.size() > 0 && data.accountHolder.size() <= 100
+        && data.accountNumber is string && data.accountNumber.size() > 0 && data.accountNumber.size() <= 64
+        && data.ifsc is string && data.ifsc.size() >= 3 && data.ifsc.size() <= 20
+        && data.status is string && data.status.size() <= 20 && data.status in ['pending', 'approved', 'rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBankCard(data) {
+      return data.keys().hasAll(['cardId', 'userId', 'method', 'bankName', 'accountHolder', 'accountNumber', 'ifsc', 'createdAt'])
+        && data.keys().hasOnly(['cardId', 'userId', 'method', 'bankName', 'accountHolder', 'accountNumber', 'ifsc', 'createdAt'])
+        && data.cardId is string && data.cardId.size() > 0 && data.cardId.size() <= 64 && data.cardId.matches('^[a-zA-Z0-9_-]+$')
+        && data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_-]+$')
+        && data.method is string && data.method.size() <= 16 && data.method in ['bank', 'upi']
+        && data.bankName is string && data.bankName.size() > 0 && data.bankName.size() <= 100
+        && data.accountHolder is string && data.accountHolder.size() > 0 && data.accountHolder.size() <= 100
+        && data.accountNumber is string && data.accountNumber.size() > 0 && data.accountNumber.size() <= 64
+        && data.ifsc is string && data.ifsc.size() >= 3 && data.ifsc.size() <= 20 && data.ifsc.matches('^[A-Za-z0-9]{3,20}$')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBetOrder(data) {
+      return data.keys().hasAll(['betId', 'userId', 'gameType', 'interval', 'periodId', 'position', 'betChoice', 'amount', 'fee', 'netAmount', 'payout', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['betId', 'userId', 'gameType', 'interval', 'periodId', 'position', 'betChoice', 'amount', 'fee', 'netAmount', 'payout', 'result', 'status', 'createdAt', 'updatedAt'])
+        && data.betId is string && data.betId.size() > 0 && data.betId.size() <= 64 && data.betId.matches('^[a-zA-Z0-9_-]+$')
+        && data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_-]+$')
+        && data.gameType is string && data.gameType.size() <= 16 && data.gameType in ['wingo', 'k3', '5d']
+        && data.interval is int && data.interval in [1, 3, 5, 10]
+        && data.periodId is string && data.periodId.size() >= 8 && data.periodId.size() <= 32 && data.periodId.matches('^[0-9]{8,20}$')
+        && data.position is string && data.position.size() > 0 && data.position.size() <= 32
+        && data.betChoice is string && data.betChoice.size() > 0 && data.betChoice.size() <= 120
+        && (data.amount is int || data.amount is float) && data.amount >= 1 && data.amount <= 1000000
+        && (data.fee is int || data.fee is float) && data.fee >= 0 && data.fee <= 100000
+        && (data.netAmount is int || data.netAmount is float) && data.netAmount >= 0 && data.netAmount <= 1000000
+        && (data.payout is int || data.payout is float) && data.payout >= 0 && data.payout <= 100000000
+        && (!('result' in data) || (data.result is string && data.result.size() <= 32))
+        && data.status is string && data.status.size() <= 16 && data.status in ['pending', 'win', 'loss']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPhoneLookup(data) {
+      return data.keys().hasAll(['phone', 'uid', 'numericUid', 'updatedAt'])
+        && data.keys().hasOnly(['phone', 'uid', 'numericUid', 'updatedAt'])
+        && data.phone is string && data.phone.size() >= 9 && data.phone.size() <= 15 && data.phone.matches('^[0-9]{9,12}$')
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_-]+$')
+        && data.numericUid is string && data.numericUid.size() >= 5 && data.numericUid.size() <= 12 && data.numericUid.matches('^[0-9]{5,12}$')
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUidLookup(data) {
+      return data.keys().hasAll(['numericUid', 'uid', 'updatedAt'])
+        && data.keys().hasOnly(['numericUid', 'uid', 'phone', 'updatedAt'])
+        && data.numericUid is string && data.numericUid.size() >= 5 && data.numericUid.size() <= 12 && data.numericUid.matches('^[0-9]{5,12}$')
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_-]+$')
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 15))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGameControl(data) {
+      return data.keys().hasAll(['gameKey', 'targetPeriod', 'presetValue', 'updatedAt'])
+        && data.keys().hasOnly(['gameKey', 'targetPeriod', 'presetValue', 'updatedAt'])
+        && data.gameKey is string && data.gameKey.size() > 0 && data.gameKey.size() <= 24 && data.gameKey.matches('^[a-zA-Z0-9_-]+$')
+        && data.targetPeriod is string && data.targetPeriod.size() <= 32
+        && data.presetValue is string && data.presetValue.size() > 0 && data.presetValue.size() <= 32
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGameResult(data) {
+      return data.keys().hasAll(['roundKey', 'gameType', 'interval', 'periodId', 'result', 'updatedAt'])
+        && data.keys().hasOnly(['roundKey', 'gameType', 'interval', 'periodId', 'result', 'updatedAt'])
+        && data.roundKey is string && data.roundKey.size() > 0 && data.roundKey.size() <= 64 && data.roundKey.matches('^[a-zA-Z0-9_-]+$')
+        && data.gameType is string && data.gameType.size() <= 16 && data.gameType in ['wingo', 'k3', '5d']
+        && data.interval is int && data.interval in [1, 3, 5, 10]
+        && data.periodId is string && data.periodId.size() >= 8 && data.periodId.size() <= 32
+        && data.result is string && data.result.size() > 0 && data.result.size() <= 32
+        && data.updatedAt is timestamp;
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdminEmail());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    match /{path=**}/recharges/{orderId} {
+      allow list: if isAdminEmail();
+    }
+
+    match /{path=**}/withdrawals/{withdrawId} {
+      allow list: if isAdminEmail();
+    }
+
+    match /phone_lookup/{phone} {
+      allow get: if isValidId(phone) && isVerified();
+      allow list: if isAdminEmail();
+      allow create: if isValidId(phone)
+        && isVerified()
+        && isValidPhoneLookup(incoming())
+        && incoming().phone == phone
+        && incoming().uid == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    match /uid_lookup/{numericUid} {
+      allow get: if isValidId(numericUid) && (isAdmin() || isVerified());
+      allow list: if isAdminEmail();
+      allow create: if isValidId(numericUid)
+        && isVerified()
+        && isValidUidLookup(incoming())
+        && incoming().numericUid == numericUid
+        && incoming().uid == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(numericUid)
+        && isVerified()
+        && isValidUidLookup(incoming())
+        && incoming().numericUid == existing().numericUid
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (existing().uid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'updatedAt'])));
+      allow delete: if isAdmin();
+    }
+
+    match /game_controls/{gameKey} {
+      allow get: if isValidId(gameKey) && isVerified();
+      allow list: if isVerified();
+      allow create, update: if isValidId(gameKey)
+        && isAdmin()
+        && isValidGameControl(incoming())
+        && incoming().gameKey == gameKey
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /game_results/{roundKey} {
+      allow get: if isValidId(roundKey) && isVerified();
+      allow list: if isVerified();
+      allow create, update: if isValidId(roundKey)
+        && isAdmin()
+        && isValidGameResult(incoming())
+        && incoming().roundKey == roundKey
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdminEmail() || (isVerified() && resource.data.uid == request.auth.uid);
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && incoming().balance == 0
+        && incoming().totalRecharged == 0
+        && incoming().checkInStreak == 0
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().numericUid == existing().numericUid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().totalRecharged == existing().totalRecharged
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'nameUser', 'balance', 'inviteCode', 'invitedBy', 'checkInStreak', 'lastCheckInDate', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+
+      match /recharges/{orderId} {
+        allow get: if isValidId(userId) && isValidId(orderId) && (isOwner(userId) || isAdmin());
+        allow list: if isAdminEmail() || (isOwner(userId) && resource.data.userId == request.auth.uid);
+
+        allow create: if isValidId(userId)
+          && isValidId(orderId)
+          && isOwner(userId)
+          && isValidRechargeOrder(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().orderId == orderId
+          && incoming().status == 'pending'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isValidId(userId)
+          && isValidId(orderId)
+          && isValidRechargeOrder(incoming())
+          && incoming().userId == existing().userId
+          && incoming().orderId == existing().orderId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isOwner(userId)
+              && existing().status == 'pending'
+              && incoming().status == 'pending'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['utr', 'updatedAt'])
+            )
+          );
+
+        allow delete: if false;
+      }
+
+      match /withdrawals/{withdrawId} {
+        allow get: if isValidId(userId) && isValidId(withdrawId) && (isOwner(userId) || isAdmin());
+        allow list: if isAdminEmail() || (isOwner(userId) && resource.data.userId == request.auth.uid);
+
+        allow create: if isValidId(userId)
+          && isValidId(withdrawId)
+          && isOwner(userId)
+          && isValidWithdrawalRequest(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().withdrawId == withdrawId
+          && incoming().status == 'pending'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isValidId(userId)
+          && isValidId(withdrawId)
+          && isAdmin()
+          && isValidWithdrawalRequest(incoming())
+          && incoming().userId == existing().userId
+          && incoming().withdrawId == existing().withdrawId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+
+        allow delete: if false;
+      }
+
+      match /bank_cards/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && (isOwner(userId) || isAdmin());
+        allow list: if isAdminEmail() || (isOwner(userId) && resource.data.userId == request.auth.uid);
+
+        allow create: if isValidId(userId)
+          && isValidId(cardId)
+          && isOwner(userId)
+          && isValidBankCard(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().cardId == cardId
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(cardId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /bets/{betId} {
+        allow get: if isValidId(userId) && isValidId(betId) && (isOwner(userId) || isAdmin());
+        allow list: if isAdminEmail() || (isOwner(userId) && resource.data.userId == request.auth.uid);
+
+        allow create: if isValidId(userId)
+          && isValidId(betId)
+          && isOwner(userId)
+          && isValidBetOrder(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().betId == betId
+          && incoming().status == 'pending'
+          && incoming().payout == 0
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isValidId(userId)
+          && isValidId(betId)
+          && isValidBetOrder(incoming())
+          && incoming().userId == existing().userId
+          && incoming().betId == existing().betId
+          && incoming().gameType == existing().gameType
+          && incoming().interval == existing().interval
+          && incoming().periodId == existing().periodId
+          && incoming().betChoice == existing().betChoice
+          && incoming().amount == existing().amount
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isOwner(userId)
+              && existing().status == 'pending'
+              && incoming().status in ['win', 'loss']
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'payout', 'result', 'updatedAt'])
+            )
+          );
+
+        allow delete: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Synced player profile, mobile identity, wallet balance, and attendance progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "numericUid": {
+          "type": "string",
+          "description": "5-digit player UID shown in profile and admin lookup",
+          "minLength": 5,
+          "maxLength": 12,
+          "pattern": "^[0-9]{5,12}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google email address",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "description": "Registered 10-digit Indian mobile number",
+          "maxLength": 15,
+          "pattern": "^[0-9]{9,12}$"
+        },
+        "nameUser": {
+          "type": "string",
+          "description": "Display name",
+          "maxLength": 64
+        },
+        "balance": {
+          "type": "number",
+          "description": "Current wallet balance in INR"
+        },
+        "totalRecharged": {
+          "type": "number",
+          "description": "Cumulative admin-approved recharge total in INR"
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "User referral invite code",
+          "maxLength": 32
+        },
+        "invitedBy": {
+          "type": "string",
+          "description": "Referrer invite code",
+          "maxLength": 32
+        },
+        "checkInStreak": {
+          "type": "number",
+          "description": "Number of claimed daily attendance rewards (0-7)"
+        },
+        "lastCheckInDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD date of last claimed attendance reward",
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "banned"],
+          "description": "Account status",
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": ["uid", "numericUid", "email", "nameUser", "balance", "totalRecharged", "checkInStreak", "status", "createdAt", "updatedAt"]
+    },
+    "RechargeOrder": {
+      "title": "RechargeOrder",
+      "description": "Deposit order with rotating Bank Transfer or UPI QR and UTR reference.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Deposit order identifier",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "numericUid": {
+          "type": "string",
+          "description": "Player 5-digit UID for admin lookup",
+          "maxLength": 12,
+          "pattern": "^[0-9]{5,12}$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Player mobile number",
+          "maxLength": 15
+        },
+        "amount": {
+          "type": "number",
+          "description": "Deposit amount in INR"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["bank", "upi"],
+          "description": "Payment channel method",
+          "maxLength": 16
+        },
+        "channelLabel": {
+          "type": "string",
+          "description": "Selected channel label",
+          "maxLength": 48
+        },
+        "utr": {
+          "type": "string",
+          "description": "12-digit UTR / reference number",
+          "maxLength": 64
+        },
+        "bankName": {
+          "type": "string",
+          "description": "Assigned bank or UPI QR label",
+          "maxLength": 100
+        },
+        "accountNumber": {
+          "type": "string",
+          "description": "Assigned bank account or UPI ID",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Order approval status",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": ["orderId", "userId", "amount", "method", "status", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "User withdrawal request to linked Bank Card or UPI ID.",
+      "type": "object",
+      "properties": {
+        "withdrawId": {
+          "type": "string",
+          "description": "Withdrawal identifier",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "numericUid": {
+          "type": "string",
+          "description": "Player 5-digit UID",
+          "maxLength": 12,
+          "pattern": "^[0-9]{5,12}$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Player mobile number",
+          "maxLength": 15
+        },
+        "amount": {
+          "type": "number",
+          "description": "Withdrawal amount in INR"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["bank", "upi"],
+          "description": "Payout method",
+          "maxLength": 16
+        },
+        "bankName": {
+          "type": "string",
+          "description": "Bank or UPI app label",
+          "maxLength": 100
+        },
+        "accountHolder": {
+          "type": "string",
+          "description": "Account holder name",
+          "maxLength": 100
+        },
+        "accountNumber": {
+          "type": "string",
+          "description": "Bank account or UPI ID",
+          "maxLength": 64
+        },
+        "ifsc": {
+          "type": "string",
+          "description": "IFSC code or UPI",
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Withdrawal status",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": ["withdrawId", "userId", "amount", "method", "bankName", "accountHolder", "accountNumber", "ifsc", "status", "createdAt", "updatedAt"]
+    },
+    "BankCard": {
+      "title": "BankCard",
+      "description": "Linked Indian bank account or UPI payout account for withdrawals.",
+      "type": "object",
+      "properties": {
+        "cardId": {
+          "type": "string",
+          "description": "Bank card identifier",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["bank", "upi"],
+          "description": "Payout channel type",
+          "maxLength": 16
+        },
+        "bankName": {
+          "type": "string",
+          "description": "Bank name or UPI handle",
+          "maxLength": 100
+        },
+        "accountHolder": {
+          "type": "string",
+          "description": "Account holder name",
+          "maxLength": 100
+        },
+        "accountNumber": {
+          "type": "string",
+          "description": "Bank account number or UPI ID",
+          "maxLength": 64
+        },
+        "ifsc": {
+          "type": "string",
+          "description": "IFSC code or UPI",
+          "maxLength": 20,
+          "pattern": "^[A-Za-z0-9]{3,20}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        }
+      },
+      "required": ["cardId", "userId", "method", "bankName", "accountHolder", "accountNumber", "ifsc", "createdAt"]
+    },
+    "BetOrder": {
+      "title": "BetOrder",
+      "description": "User bet placement and settlement record for Win Go, K3, and 5D.",
+      "type": "object",
+      "properties": {
+        "betId": {
+          "type": "string",
+          "description": "Bet document ID",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["wingo", "k3", "5d"],
+          "description": "Game identifier",
+          "maxLength": 16
+        },
+        "interval": {
+          "type": "number",
+          "description": "Game interval in minutes (1, 3, 5, 10)"
+        },
+        "periodId": {
+          "type": "string",
+          "description": "Deterministic period identifier",
+          "maxLength": 32,
+          "pattern": "^[0-9]{8,20}$"
+        },
+        "position": {
+          "type": "string",
+          "description": "Sub-bet type or digit position (e.g., wingo, total, a..e)",
+          "maxLength": 32
+        },
+        "betChoice": {
+          "type": "string",
+          "description": "Chosen option or digits",
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total bet stake in INR"
+        },
+        "fee": {
+          "type": "number",
+          "description": "2% platform fee"
+        },
+        "netAmount": {
+          "type": "number",
+          "description": "Stake after fee"
+        },
+        "payout": {
+          "type": "number",
+          "description": "Winning payout amount in INR"
+        },
+        "result": {
+          "type": "string",
+          "description": "Settled round outcome",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "win", "loss"],
+          "description": "Bet settlement status",
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Settlement server timestamp"
+        }
+      },
+      "required": ["betId", "userId", "gameType", "interval", "periodId", "position", "betChoice", "amount", "fee", "netAmount", "payout", "status", "createdAt", "updatedAt"]
+    },
+    "PhoneLookup": {
+      "title": "PhoneLookup",
+      "description": "Prevents duplicate mobile number registration and maps phone to UID for admin.",
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string",
+          "description": "10-digit mobile number",
+          "maxLength": 15,
+          "pattern": "^[0-9]{9,12}$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Linked Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "numericUid": {
+          "type": "string",
+          "description": "5-digit player UID",
+          "maxLength": 12,
+          "pattern": "^[0-9]{5,12}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": ["phone", "uid", "numericUid", "updatedAt"]
+    },
+    "UidLookup": {
+      "title": "UidLookup",
+      "description": "Maps 5-digit player UID to Firebase UID for admin deposit/withdraw approval.",
+      "type": "object",
+      "properties": {
+        "numericUid": {
+          "type": "string",
+          "description": "5-digit player UID",
+          "maxLength": 12,
+          "pattern": "^[0-9]{5,12}$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Linked Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional mobile number",
+          "maxLength": 15
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": ["numericUid", "uid", "updatedAt"]
+    },
+    "GameControl": {
+      "title": "GameControl",
+      "description": "Admin-controlled next draw override per game and interval.",
+      "type": "object",
+      "properties": {
+        "gameKey": {
+          "type": "string",
+          "description": "Game control key (e.g., wingo1, k3d3, k5d5)",
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "targetPeriod": {
+          "type": "string",
+          "description": "Target period ID to override",
+          "maxLength": 32
+        },
+        "presetValue": {
+          "type": "string",
+          "description": "Forced outcome ('-1' for automatic)",
+          "maxLength": 32
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": ["gameKey", "targetPeriod", "presetValue", "updatedAt"]
+    },
+    "GameResult": {
+      "title": "GameResult",
+      "description": "Admin-finalized round result record for Game History.",
+      "type": "object",
+      "properties": {
+        "roundKey": {
+          "type": "string",
+          "description": "Composite round key",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["wingo", "k3", "5d"],
+          "description": "Game identifier",
+          "maxLength": 16
+        },
+        "interval": {
+          "type": "number",
+          "description": "Game interval in minutes"
+        },
+        "periodId": {
+          "type": "string",
+          "description": "Period ID",
+          "maxLength": 32
+        },
+        "result": {
+          "type": "string",
+          "description": "Draw result string",
+          "maxLength": 32
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": ["roundKey", "gameType", "interval", "periodId", "result", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized platform administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Administrator email",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and wallet snapshot isolated per Firebase UID."
+    },
+    "/users/{userId}/recharges/{orderId}": {
+      "schema": { "$ref": "#/entities/RechargeOrder" },
+      "description": "User deposit orders with UTR references."
+    },
+    "/users/{userId}/withdrawals/{withdrawId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "User withdrawal requests."
+    },
+    "/users/{userId}/bank_cards/{cardId}": {
+      "schema": { "$ref": "#/entities/BankCard" },
+      "description": "User linked withdrawal bank accounts and UPI handles."
+    },
+    "/users/{userId}/bets/{betId}": {
+      "schema": { "$ref": "#/entities/BetOrder" },
+      "description": "User game bets across Win Go, K3, and 5D."
+    },
+    "/phone_lookup/{phone}": {
+      "schema": { "$ref": "#/entities/PhoneLookup" },
+      "description": "Unique mobile number index."
+    },
+    "/uid_lookup/{numericUid}": {
+      "schema": { "$ref": "#/entities/UidLookup" },
+      "description": "Admin UID-to-Firebase-UID index."
+    },
+    "/game_controls/{gameKey}": {
+      "schema": { "$ref": "#/entities/GameControl" },
+      "description": "Admin result overrides for Win Go, K3, and 5D."
+    },
+    "/game_results/{roundKey}": {
+      "schema": { "$ref": "#/entities/GameResult" },
+      "description": "Admin-locked draw outcomes."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin authorization registry."
+    }
+  }
+}

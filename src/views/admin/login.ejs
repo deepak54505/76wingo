@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Control Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: radial-gradient(circle at top, #1e293b 0%, #090e1a 70%); color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .login-card { background: #111827; padding: 38px 32px; border-radius: 16px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65); width: 100%; max-width: 420px; border: 1px solid #263449; }
+        .login-header { text-align: center; margin-bottom: 28px; }
+        .shield-badge { width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 14px; background: linear-gradient(135deg, #2563eb, #0ea5e9); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); }
+        .login-header h2 { font-size: 24px; color: #f8fafc; margin-bottom: 6px; font-weight: 700; }
+        .login-header p { color: #94a3b8; font-size: 13px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #cbd5e1; }
+        .input-box { position: relative; }
+        .input-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #64748b; }
+        .input-box input { width: 100%; padding: 12px 14px 12px 42px; background: #0b1220; border: 1px solid #334155; border-radius: 10px; color: #fff; font-size: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+        .input-box input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+        .btn-submit { width: 100%; padding: 13px; background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; margin-top: 6px; }
+        .btn-submit:hover { opacity: 0.92; }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        .error-msg { background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; color: #f87171; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 18px; display: none; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-header">
+            <div class="shield-badge"><i class="fa-solid fa-shield-halved"></i></div>
+            <h2>Admin Control Login</h2>
+            <p>Standalone Game & Finance Management</p>
+        </div>
+        <div id="errorMsg" class="error-msg"></div>
+        <form id="adminLoginForm" autocomplete="off">
+            <div class="form-group">
+                <label for="username">Admin Email</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="username" name="username" placeholder="deepak26ghunawat@gmail.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter admin password" required>
+                </div>
+            </div>
+            <button type="submit" id="submitBtn" class="btn-submit">Sign In to Admin Panel</button>
+        </form>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $('#adminLoginForm').on('submit', function(e) {
+            e.preventDefault();
+            $('#errorMsg').hide();
+            const username = $('#username').val().trim();
+            const pwd = $('#password').val().trim();
+            $('#submitBtn').prop('disabled', true).text('Signing in...');
+
+            $.ajax({
+                type: "POST",
+                url: "/api/webapi/admin/login",
+                data: { username: username, pwd: pwd },
+                dataType: "json",
+                success: function(response) {
+                    if (response && response.status) {
+                        window.location.href = "/admin/panel";
+                    } else {
+                        $('#errorMsg').text((response && response.message) || 'Invalid email or password').show();
+                        $('#submitBtn').prop('disabled', false).text('Sign In to Admin Panel');
+                    }
+                },
+                error: function() {
+                    $('#errorMsg').text('Server error. Please try again.').show();
+                    $('#submitBtn').prop('disabled', false).text('Sign In to Admin Panel');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

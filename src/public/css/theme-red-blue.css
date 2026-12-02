@@ -1,0 +1,326 @@
+/* Bold Red & Royal Blue App Theme (preserves all icons and game ball colors) */
+:root {
+  --rb-red: #dc2626;
+  --rb-red-dark: #991b1b;
+  --rb-blue: #1d4ed8;
+  --rb-blue-bright: #2563eb;
+  --rb-navy: #0b1536;
+  --rb-surface: #93bcfd;
+  --rb-card: #c3d7ff;
+  --rb-card-border: #60a5fa;
+  --rb-grad: linear-gradient(90deg, #dc2626 0%, #1d4ed8 100%);
+  --rb-grad-rev: linear-gradient(90deg, #1d4ed8 0%, #dc2626 100%);
+  --rb-grad-diag: linear-gradient(135deg, #b91c1c 0%, #1e40af 65%, #2563eb 100%);
+}
+
+html,
+body {
+  background-color: var(--rb-navy) !important;
+}
+
+.mian,
+.app-shell,
+.mian.page,
+.mian.game,
+.home.mian,
+.mian[data-v-67caa467],
+.mian[data-v-25d9c352],
+.mian[data-v-7aa0f84a] {
+  background-color: var(--rb-surface) !important;
+}
+
+/* Sticky Top Navbar */
+.navbar {
+  background: var(--rb-grad) !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25) !important;
+}
+.navbar .navbar-title,
+.navbar .navbar-back {
+  color: #ffffff !important;
+}
+
+/* Login / Register / Forgot Banners & Forms */
+.mian.login .login-banner {
+  background: var(--rb-grad-diag) !important;
+}
+.mian .login-box,
+.mian .forgot-box {
+  background: var(--rb-card) !important;
+  box-shadow: 0 -6px 24px rgba(29, 78, 216, 0.14) !important;
+}
+.mian .login-box .tit {
+  color: var(--rb-blue) !important;
+  font-weight: 800 !important;
+}
+.mian-from .item {
+  border-color: #93c5fd !important;
+  background: #f5f8ff !important;
+}
+.mian-from .item .number {
+  color: var(--rb-red) !important;
+  font-weight: 700 !important;
+}
+.mian-from .mian-btn .gradient,
+.mian-from .mian-btn button.gradient,
+.mian .logout-btn .gradient,
+.mian .logout-btn button.logout,
+.mian .bank .bank-btn .btn,
+.mian .selectBox .withdrawal-btn button,
+.popup-qt .rule-btn button {
+  background: var(--rb-grad) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32) !important;
+}
+.mian-from .mian-btn .text,
+.mian-from .txt {
+  color: var(--rb-blue) !important;
+  font-weight: 600 !important;
+}
+.van-checkbox__icon--checked .van-icon {
+  background-color: var(--rb-blue) !important;
+  border-color: var(--rb-blue) !important;
+}
+
+/* Home Notice, Game Cards & Runtime */
+.home .notice {
+  background: #dce5fc !important;
+}
+.home .van-notice-bar,
+.game .notice .van-notice-bar {
+  background: var(--rb-card) !important;
+  color: #1e3a8a !important;
+  border: 1px solid var(--rb-card-border) !important;
+}
+.home .notice .txt .sp {
+  background: var(--rb-grad) !important;
+  color: #ffffff !important;
+}
+.home .van-tabs__nav,
+.home .van-tabs__wrap {
+  background: var(--rb-card) !important;
+}
+.home .van-tabs__line {
+  background-color: var(--rb-red) !important;
+}
+.home .gameList .item .info.i3 {
+  background: linear-gradient(135deg, #dc2626 0%, #1d4ed8 100%) !important;
+}
+.home .gameList .item .info.i2 {
+  background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 100%) !important;
+}
+.home .gameList .item .info.i4,
+.home .gameList .item .info.i1,
+.home .gameList .item .info.i5,
+.home .gameList .item .info.i6,
+.home .gameList .item .info.i7,
+.home .gameList .item .info.i8 {
+  background: linear-gradient(135deg, #1d4ed8 0%, #b91c1c 100%) !important;
+}
+.home .gameList .item .userList {
+  border: 1px solid var(--rb-card-border) !important;
+  background: var(--rb-card) !important;
+}
+.home .running-time .running-title {
+  color: var(--rb-blue) !important;
+}
+.home .running-time .flip-num .top,
+.home .running-time .flip-num .bottom-card .back {
+  background: #1e3a8a !important;
+  color: #ffffff !important;
+}
+.home .running-time .flip-num .bottom,
+.home .running-time .flip-num .bottom-card .front {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+/* Member, Wallet & Game Headers */
+.game .game-head,
+.mian.page .menu-box,
+.mian .wallet .wallet-user,
+.check-box .check-header {
+  background: var(--rb-grad-diag) !important;
+}
+.game .game-head .total-box,
+.mian.page .total-box .infoItem,
+.mian .wallet .wallet-box .box,
+.mian .bank .box,
+.mian.page .list,
+.mian .wallet .list,
+.mian .selectBox .pay-box,
+.mian .selectBox .bankBox .box,
+.mian .selectBox .conBox .box,
+.mian .selectBox .tab .box {
+  background: var(--rb-card) !important;
+  border: 1px solid var(--rb-card-border) !important;
+  box-shadow: 0 8px 22px rgba(30, 58, 138, 0.12) !important;
+}
+.mian.page .promote {
+  background: linear-gradient(90deg, #dbeafe, #fee2e2) !important;
+  border: 1px solid #93c5fd !important;
+  color: #1e3a8a !important;
+  font-weight: 700 !important;
+}
+.mian.page .total-box .infoBtn .item:first-child,
+.mian .wallet .total-btn .item:first-child,
+.game .game-head .total-btn .item:first-child button {
+  background: linear-gradient(90deg, #dc2626, #ef4444) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.mian.page .total-box .infoBtn .item:last-child,
+.mian .wallet .total-btn .item:last-child,
+.game .game-head .total-btn .item:last-child button {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.mian.page .total-box .infoBtn .item .li,
+.mian .wallet .total-btn .item .li {
+  color: #ffffff !important;
+}
+
+/* Game Timer Tabs & Period Box (keeps Green/Violet/Red betting buttons untouched) */
+.game-betting .tab .box.action,
+.game-betting .tab .item.action,
+.mian .selectBox .colorBox,
+.popup-qt .rule-box .title {
+  background: var(--rb-grad) !important;
+  color: #ffffff !important;
+}
+.game-betting .content .time-box {
+  background: linear-gradient(135deg, #1e3a8a, #dc2626) !important;
+  color: #ffffff !important;
+}
+
+/* Promotion & CheckIn */
+.promotion .tab ul li.action,
+.promotion .info-img .btn-box .btn {
+  background: var(--rb-grad) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.promotion .table .hd {
+  background: #dbeafe !important;
+  color: #1e3a8a !important;
+}
+.check-box .list .item.action {
+  border-color: var(--rb-blue) !important;
+  background: var(--rb-card) !important;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.14) !important;
+}
+
+/* Wallet, Recharge & Bank Forms */
+.mian .selectBox .txtBox {
+  background: var(--rb-card) !important;
+  border-top: 3px solid var(--rb-blue) !important;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.1) !important;
+}
+.mian .selectBox .pay-box .box.numberSize {
+  border: 2px solid #2563eb !important;
+  border-radius: 12px !important;
+  background: #f5f8ff !important;
+  height: auto !important;
+  padding: 4px 12px !important;
+  margin-bottom: 12px !important;
+}
+.mian .selectBox .pay-box .numberSize .fuhao {
+  color: #dc2626 !important;
+  font-weight: 800 !important;
+}
+.mian .selectBox .pay-box .numberSize .input,
+.mian .selectBox .pay-box .numberSize input {
+  color: #1e3a8a !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+.mian .selectBox .pay-box .list .li {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+  border: 2px solid #93c5fd !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25) !important;
+  transition: all 0.15s ease !important;
+}
+.mian .selectBox .pay-box .list .li .number {
+  color: #ffffff !important;
+}
+.mian .selectBox .pay-box .list .li.action {
+  border-color: #fca5a5 !important;
+  background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.38) !important;
+  transform: scale(1.03);
+}
+.mian .selectBox .pay-box .list .li.action .number {
+  color: #ffffff !important;
+}
+.mian .selectBox .pay-box .btn-list .item .next-btn,
+.mian .selectBox .recharge-btn {
+  background: var(--rb-grad) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.3) !important;
+}
+.mian .selectBox .pay-box .des {
+  color: var(--rb-blue) !important;
+  font-weight: 600 !important;
+}
+.mian .bank .box .item .input .ipt {
+  border-color: #93c5fd !important;
+  background: #f8faff !important;
+}
+
+/* Member & Wallet Lists */
+.mian.page .list .item,
+.mian .wallet .list .item {
+  border-bottom: 1px solid #d5e0fc !important;
+}
+
+/* Bottom Tabbar */
+.van-tabbar,
+.nav .van-tabbar {
+  background: var(--rb-card) !important;
+  border-top: 1px solid #bfdbfe !important;
+  box-shadow: 0 -4px 16px rgba(29, 78, 216, 0.1) !important;
+}
+.van-tabbar-item--active,
+.nav .van-tabbar-item--active .name {
+  color: var(--rb-blue) !important;
+  font-weight: 700 !important;
+}
+
+/* Ultra-Smooth Modern Game Icons, Cards & Buttons */
+.game .game-head,
+.game-betting,
+.game-list,
+.home .gameList .item,
+.home .banner,
+.mian.game {
+  border-radius: 14px !important;
+}
+.game .game-head {
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+.game-betting .tab .item,
+.home .gameList .item {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08) !important;
+}
+.home .gameList .item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(29, 78, 216, 0.18) !important;
+}
+.game-betting .content button,
+.game-betting .tab button,
+.van-button {
+  border-radius: 10px !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.game-betting .content button:active,
+.van-button:active {
+  transform: scale(0.97);
+}
+
